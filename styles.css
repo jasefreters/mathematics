@@ -359,10 +359,15 @@ footer .wrap { padding-block: 0 28px; color: var(--muted); font-size: .8rem; dis
 .board .tool svg { max-height: 220px; }
 .tile h3 { font-family: var(--f-display); font-weight: 800; font-size: 1.15rem; margin: 0; letter-spacing: -0.01em; }
 .spot .tile h3 { font-size: 1.5rem; }
-.head .li-box { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 10px 16px; max-width: 640px; font-size: .95rem; box-shadow: var(--shadow); }
-.li-box p { margin: 0 0 4px; }
-.li-box ul { margin: 0; padding-left: 1.2em; }
-.li-box .lbl { font-size: .7rem; text-transform: uppercase; letter-spacing: .09em; font-weight: 700; color: var(--muted); }
+/* Learning intention and success criteria: a full-width band under the lesson heading. */
+.li-band .wrap { padding-block: 0 18px; }
+.li-box { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 14px 36px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 26px; box-shadow: var(--shadow); font-size: clamp(1.1rem, 1.6vw, 1.4rem); line-height: 1.4; }
+.li-box > div + div { border-left: 2px dashed var(--line); padding-left: 32px; }
+.li-box p { margin: 0; font-family: var(--f-school); font-synthesis: none; font-size: 1.1em; }
+.li-box ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; font-family: var(--f-school); font-synthesis: none; font-size: 1.05em; }
+.li-box li::marker { color: var(--c-sr); }
+.li-box .lbl { display: block; font-size: .62em; text-transform: uppercase; letter-spacing: .09em; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+@media (max-width: 860px) { .li-box { grid-template-columns: minmax(0, 1fr); } .li-box > div + div { border-left: 0; padding-left: 0; border-top: 2px dashed var(--line); padding-top: 14px; } }
 
 /* tools */
 .tool { display: flex; flex-direction: column; gap: 14px; }
@@ -445,4 +450,4 @@ footer .wrap { padding-block: 0 28px; color: var(--muted); font-size: .8rem; dis
 .tt tr.on td { background: var(--pas-butter); }
 .knob { fill: var(--accent); }
 .hb-fill { fill: var(--fill); }
-.li-box { border-top: 5px solid var(--pas-pink); }
+.li-box { border-top: 6px solid var(--pas-pink); }

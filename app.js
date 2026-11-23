@@ -645,7 +645,7 @@
     $("#eyebrow").textContent = u.eyebrow + " · Lesson " + (st.l + 1) + " · " + (st.part === "ido" ? "I do – explicit teaching" : "We do – guided practice");
     $("#title").textContent = L.title;
     const li = $("#liBox"); li.innerHTML = "";
-    li.append(h("p", {}, [h("span", { class: "lbl" }, "Learning intention"), h("br"), u.li]), h("span", { class: "lbl" }, "Success criteria"), h("ul", {}, L.sc.map(x => h("li", {}, x))));
+    li.append(h("div", {}, [h("span", { class: "lbl" }, "Learning intention"), h("p", {}, u.li)]), h("div", {}, [h("span", { class: "lbl" }, "Success criteria"), h("ul", {}, L.sc.map(x => h("li", {}, x)))]));
     const b = $("#board"); b.innerHTML = "";
     const list = steps();
     b.className = "board n" + list.length;

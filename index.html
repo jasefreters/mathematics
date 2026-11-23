@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Edu+NSW+ACT+Foundation:wght@400..700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap">
-<link rel="stylesheet" href="styles.css?v=202611231600">
+<link rel="stylesheet" href="styles.css?v=202611231700">
 </head>
 <body>
 <header class="bar">
@@ -23,7 +23,7 @@
         <button class="go" id="tGo" aria-label="Start timer"></button>
       </div>
       <button class="btn" id="bAns" aria-pressed="false" title="Show all answers (A)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Answers</button>
-      <button class="btn" id="bLI" aria-pressed="false" title="Show the learning intention and success criteria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5"/></svg>LI &amp; SC</button>
+      <button class="btn" id="bLI" aria-pressed="true" title="Show the learning intention and success criteria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5"/></svg>LI &amp; SC</button>
       <button class="btn" id="bFull" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
     </div>
   </div>
@@ -39,8 +39,8 @@
     <p class="eyebrow" id="eyebrow"></p>
     <h2 id="title"></h2>
   </div>
-  <div class="li-box" id="liBox" hidden></div>
 </div></section>
+<section class="li-band"><div class="wrap"><div class="li-box" id="liBox"></div></div></section>
 
 <main class="wrap"><div class="board" id="board"></div></main>
 <footer><div class="wrap"><span id="source"></span><span>Click a step to open it full screen. Keys: A shows answers, ← → move between steps, D draws, Esc goes back.</span></div></footer>
@@ -67,7 +67,7 @@
   <div class="spot-main" id="spotMain"><div class="wrap" id="spotBody"></div><canvas class="ink" id="ink" aria-hidden="true"></canvas></div>
 </div>
 
-<script src="units/s3a-unit19.js?v=202611231600"></script>
-<script src="app.js?v=202611231600"></script>
+<script src="units/s3a-unit19.js?v=202611231700"></script>
+<script src="app.js?v=202611231700"></script>
 </body>
 </html>
