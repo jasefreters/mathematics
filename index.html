@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maths Lessons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Edu+NSW+ACT+Foundation:wght@400..700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap">
+<link rel="stylesheet" href="styles.css?v=202611231530">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <p class="brand">Maths <span>Lessons</span></p>
+    <nav class="years" id="units" aria-label="Unit"></nav>
+    <div class="tools">
+      <div class="timer" id="timer">
+        <span class="read" id="tRead" aria-live="polite">10:00</span>
+        <button class="mins" data-m="5" aria-pressed="false">5m</button>
+        <button class="mins" data-m="10" aria-pressed="true">10m</button>
+        <button class="mins" data-m="15" aria-pressed="false">15m</button>
+        <button class="go" id="tGo" aria-label="Start timer"></button>
+      </div>
+      <button class="btn" id="bAns" aria-pressed="false" title="Show all answers (A)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Answers</button>
+      <button class="btn" id="bLI" aria-pressed="false" title="Show the learning intention and success criteria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5"/></svg>LI &amp; SC</button>
+      <button class="btn" id="bFull" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<section class="plan"><div class="wrap">
+  <div><span class="lbl">Lesson</span><span class="seg" id="lessons" role="group" aria-label="Lesson"></span></div>
+  <div><span class="lbl">Part</span><span class="seg" id="parts" role="group" aria-label="Part of the lesson"></span></div>
+</div></section>
+
+<section class="head"><div class="wrap">
+  <div>
+    <p class="eyebrow" id="eyebrow"></p>
+    <h2 id="title"></h2>
+  </div>
+  <div class="li-box" id="liBox" hidden></div>
+</div></section>
+
+<main class="wrap"><div class="board" id="board"></div></main>
+<footer><div class="wrap"><span id="source"></span><span>Click a step to open it full screen. Keys: A shows answers, ← → move between steps, D draws, Esc goes back.</span></div></footer>
+
+<div class="spot" id="spot" hidden role="dialog" aria-modal="true" aria-label="Lesson step">
+  <div class="wrap spot-bar">
+    <button class="btn" id="sPrev" aria-label="Previous step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="btn" id="sNext" aria-label="Next step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button>
+    <span class="eyebrow" id="sCount" style="margin:0"></span>
+    <span class="spacer"></span>
+    <span id="spotTimer"></span>
+    <button class="btn" id="sDraw" aria-pressed="false" title="Draw on the step (D)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg>Draw</button>
+    <button class="btn" id="sAns" aria-pressed="false">Show answer</button>
+    <button class="btn" id="sClose">Back to board</button>
+  </div>
+  <div class="wrap ink-bar" id="inkBar" hidden role="toolbar" aria-label="Drawing tools">
+    <span class="ink-cols" role="group" aria-label="Pen colour">
+      <button class="ink-c" data-ink="#E5484D" aria-pressed="true" aria-label="Red pen" style="--k:#E5484D"></button><button class="ink-c" data-ink="#2449D8" aria-pressed="false" aria-label="Blue pen" style="--k:#2449D8"></button><button class="ink-c" data-ink="#1B8A55" aria-pressed="false" aria-label="Green pen" style="--k:#1B8A55"></button><button class="ink-c" data-ink="#17233F" aria-pressed="false" aria-label="Black pen" style="--k:#17233F"></button><button class="ink-c hl" data-ink="hl" aria-pressed="false" aria-label="Highlighter" style="--k:#FFD93D"></button>
+    </span>
+    <span class="ink-cols" role="group" aria-label="Pen size"><button class="ink-s" data-size="3" aria-pressed="false">Thin</button><button class="ink-s" data-size="6" aria-pressed="true">Medium</button><button class="ink-s" data-size="12" aria-pressed="false">Thick</button></span>
+    <button class="btn" data-inkundo>Undo</button><button class="btn" data-inkclear>Clear drawing</button>
+    <span class="ph">Drawing is on: the step's tools are paused. Press Draw again to use them.</span>
+  </div>
+  <div class="spot-main" id="spotMain"><div class="wrap" id="spotBody"></div><canvas class="ink" id="ink" aria-hidden="true"></canvas></div>
+</div>
+
+<script src="units/s3a-unit19.js?v=202611231530"></script>
+<script src="app.js?v=202611231530"></script>
+</body>
+</html>
