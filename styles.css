@@ -11,34 +11,44 @@
   unicode-range: U+2610, U+2713, U+2717;
 }
 :root {
-  --paper: #F4F6FA;
-  --gridline: rgba(36, 73, 216, 0.05);
+  /* Pastel palette for Maths Lessons: cream paper, lavender (I do), mint (We do), peach and pink accents. */
+  --paper: #FBF8F3;
+  --gridline: rgba(150, 120, 200, 0.07);
   --card: #FFFFFF;
-  --sunk: #EEF2F8;
-  --ink: #17233F;
-  --muted: #5A6885;
-  --line: #D6DEEA;
-  --accent: #2449D8;
-  --accent-soft: #E3E9FD;
+  --sunk: #F5F1FA;
+  --ink: #2D2A3E;
+  --muted: #6F6A86;
+  --line: #E7DFEF;
+  --accent: #6E5BD6;
+  --accent-soft: #ECE7FE;
   --accent-ink: #FFFFFF;
-  --hi: #FFE45C;
-  --hi-soft: #FFF6C7;
-  --hi-ink: #17233F;
-  --c-mc: #2449D8;
-  --c-sr: #0D7680;
-  --ok: #1B8A55;
-  --ok-soft: #DDF5E8;
-  --done-bg: #F0FAF4;
-  --cu-c: #C2185B;
-  --cu-u: #2449D8;
-  --cu-b: #D9480F;
-  --cu-e: #7B3FC4;
-  --cu-s: #1B8A55;
-  --bad: #C4372C;
-  --bad-soft: #FBE2DF;
+  --hi: #FFC9DE;
+  --hi-soft: #FFEFF5;
+  --hi-ink: #2D2A3E;
+  --c-mc: #6E5BD6;
+  --c-sr: #2A9A86;
+  --ok: #2E9467;
+  --ok-soft: #DDF4E8;
+  --done-bg: #F1FAF5;
+  --bad: #CF4D6B;
+  --bad-soft: #FCE3EA;
   --img-bg: #FFFFFF;
-  --fill: #F2994A;
-  --shadow: 0 1px 2px rgba(23, 35, 63, .05), 0 4px 14px rgba(23, 35, 63, .05);
+  --fill: #F9B98B;
+  --tint-ido: #FAF8FF;
+  --tint-wedo: #F4FCF9;
+  --pas-lav: #E9E4FB;
+  --pas-mint: #DDF3EC;
+  --pas-peach: #FFE3D1;
+  --pas-pink: #FFE0EC;
+  --pas-sky: #DCEBFB;
+  --pas-butter: #FFF4CC;
+  --scale-blue: #3D6FD6;
+  --arc-fill: rgba(249, 185, 139, .38);
+  --arc-line: #E08A5A;
+  --reflex-fill: rgba(183, 160, 240, .32);
+  --reflex-line: #8A6FD8;
+  --pin: #E9789A;
+  --shadow: 0 1px 2px rgba(45, 42, 62, .04), 0 6px 18px rgba(110, 91, 214, .07);
   --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --f-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
   /* School handwriting font for question text: the NSW font when it is installed on the device, otherwise a free foundation-style font. */
@@ -47,17 +57,17 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #0F1524; --gridline: rgba(124, 155, 255, 0.045); --card: #182136; --sunk: #121A2C; --ink: #E7ECF7; --muted: #9AA7C2;
-    --line: #2B3753; --accent: #7C9BFF; --accent-soft: #24305A; --accent-ink: #0F1524; --hi: #FFD93D; --hi-soft: #3A3415; --hi-ink: #17233F;
-    --c-mc: #8FA9FF; --c-sr: #4FC6CF; --ok: #4CC38A; --ok-soft: #14382A; --done-bg: #15281E; --cu-c: #F06BA8; --cu-u: #7C9BFF; --cu-b: #FF8F5A; --cu-e: #B98BF0; --cu-s: #4CC38A; --bad: #FF7B6F; --bad-soft: #43201D;
-    --img-bg: #FFFFFF; --fill: #F2A65E; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.22); color-scheme: dark;
+    --paper: #1C1A26; --gridline: rgba(200, 180, 255, 0.05); --card: #262433; --sunk: #201E2C; --ink: #EDEAF7; --muted: #ABA5C4;
+    --line: #3A3650; --accent: #B7A8FF; --accent-soft: #3A3366; --accent-ink: #1C1A26; --hi: #FFB3D1; --hi-soft: #4A2B3A; --hi-ink: #2D2A3E;
+    --c-mc: #B7A8FF; --c-sr: #7FD9C4; --ok: #7FD6A8; --ok-soft: #1F3A2E; --done-bg: #1E2E27; --bad: #FF9AB0; --bad-soft: #47222D; --tint-ido: #2A2738; --tint-wedo: #232F2D;
+    --img-bg: #FFFFFF; --fill: #F2A97E; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.22); color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --paper: #0F1524; --gridline: rgba(124, 155, 255, 0.045); --card: #182136; --sunk: #121A2C; --ink: #E7ECF7; --muted: #9AA7C2;
-  --line: #2B3753; --accent: #7C9BFF; --accent-soft: #24305A; --accent-ink: #0F1524; --hi: #FFD93D; --hi-soft: #3A3415; --hi-ink: #17233F;
-  --c-mc: #8FA9FF; --c-sr: #4FC6CF; --ok: #4CC38A; --ok-soft: #14382A; --done-bg: #15281E; --cu-c: #F06BA8; --cu-u: #7C9BFF; --cu-b: #FF8F5A; --cu-e: #B98BF0; --cu-s: #4CC38A; --bad: #FF7B6F; --bad-soft: #43201D;
-  --img-bg: #FFFFFF; --fill: #F2A65E; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.22); color-scheme: dark;
+  --paper: #1C1A26; --gridline: rgba(200, 180, 255, 0.05); --card: #262433; --sunk: #201E2C; --ink: #EDEAF7; --muted: #ABA5C4;
+  --line: #3A3650; --accent: #B7A8FF; --accent-soft: #3A3366; --accent-ink: #1C1A26; --hi: #FFB3D1; --hi-soft: #4A2B3A; --hi-ink: #2D2A3E;
+  --c-mc: #B7A8FF; --c-sr: #7FD9C4; --ok: #7FD6A8; --ok-soft: #1F3A2E; --done-bg: #1E2E27; --bad: #FF9AB0; --bad-soft: #47222D; --tint-ido: #2A2738; --tint-wedo: #232F2D;
+  --img-bg: #FFFFFF; --fill: #F2A97E; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.22); color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -342,8 +352,8 @@ footer .wrap { padding-block: 0 28px; color: var(--muted); font-size: .8rem; dis
 .board.n5 > .tile:nth-child(n+4) { grid-column: span 3; }
 @media (max-width: 1080px) { .board, .board.n2, .board.n4, .board.n5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .board > .tile, .board.n2 > .tile, .board.n4 > .tile, .board.n5 > .tile:nth-child(n+4) { grid-column: span 1; } }
 @media (max-width: 680px) { .board, .board.n2, .board.n4, .board.n5 { grid-template-columns: minmax(0, 1fr); } }
-.tile.t-ido { --c: var(--c-mc); }
-.tile.t-wedo { --c: var(--c-sr); }
+.tile.t-ido { --c: var(--c-mc); background: var(--tint-ido); border-top: 5px solid var(--pas-lav); }
+.tile.t-wedo { --c: var(--c-sr); background: var(--tint-wedo); border-top: 5px solid var(--pas-mint); }
 .board .tool, .board .fields, .board .chk, .board .tt-wrap { pointer-events: none; }
 .board .tool .ctrl, .board .tool .checkrow, .board .tool .readout.big, .board .steps-list { display: none; }
 .board .tool svg { max-height: 220px; }
@@ -371,9 +381,9 @@ footer .wrap { padding-block: 0 28px; color: var(--muted); font-size: .8rem; dis
 @keyframes step-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 /* shapes, classify, mirror */
-.shp { fill: #E8EEF8; stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.shp { fill: var(--pas-lav); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
 .shp-hit { cursor: pointer; }
-.shp.cat0 { fill: #FFD8C2; } .shp.cat1 { fill: #CFE8FF; } .shp.cat2 { fill: #D9F2DF; } .shp.cat3 { fill: #EBDDFB; }
+.shp.cat0 { fill: var(--pas-peach); } .shp.cat1 { fill: var(--pas-sky); } .shp.cat2 { fill: var(--pas-mint); } .shp.cat3 { fill: var(--pas-pink); }
 .shp.ok { stroke: var(--ok); stroke-width: 5; } .shp.no { stroke: var(--bad); stroke-width: 5; stroke-dasharray: 8 5; }
 .mk { stroke: var(--ink); stroke-width: 2.4; fill: none; }
 .lab { font-family: var(--f-display); font-weight: 800; font-size: 22px; fill: var(--muted); }
@@ -386,7 +396,7 @@ footer .wrap { padding-block: 0 28px; color: var(--muted); font-size: .8rem; dis
 .mline-hit { stroke: transparent; stroke-width: 26; cursor: pointer; }
 .mline.ok { stroke: var(--ok); stroke-dasharray: none; stroke-width: 4; }
 .mline.no { stroke: var(--bad); }
-.ghost { fill: rgba(36, 73, 216, .18); stroke: var(--accent); stroke-width: 3; stroke-dasharray: 6 5; transition: opacity .4s; }
+.ghost { fill: rgba(110, 91, 214, .16); stroke: var(--accent); stroke-width: 3; stroke-dasharray: 6 5; transition: opacity .4s; }
 .ghost.no { fill: rgba(196, 55, 44, .15); stroke: var(--bad); }
 .ghost.ok { fill: rgba(27, 138, 85, .2); stroke: var(--ok); }
 
@@ -395,13 +405,13 @@ footer .wrap { padding-block: 0 28px; color: var(--muted); font-size: .8rem; dis
 .arm.move { stroke: var(--accent); }
 .knob { fill: var(--accent); stroke: #fff; stroke-width: 3; cursor: grab; }
 .knob:active { cursor: grabbing; }
-.arc { fill: rgba(242, 153, 74, .28); stroke: #D9480F; stroke-width: 2.5; }
-.arc.reflex { fill: rgba(123, 63, 196, .18); stroke: #7B3FC4; }
-.prot-body { fill: rgba(255, 246, 199, .72); stroke: var(--ink); stroke-width: 1.6; }
+.arc { fill: var(--arc-fill); stroke: var(--arc-line); stroke-width: 2.5; }
+.arc.reflex { fill: var(--reflex-fill); stroke: var(--reflex-line); }
+.prot-body { fill: rgba(255, 244, 204, .78); stroke: var(--ink); stroke-width: 1.6; }
 .prot-tick { stroke: var(--ink); stroke-width: .9; }
 .prot-out { font-size: 11px; fill: var(--ink); font-weight: 700; }
-.prot-in { font-size: 10px; fill: #2449D8; font-weight: 700; }
-.prot-on .prot-in { fill: #2449D8; } .prot-dim { opacity: .3; }
+.prot-in { font-size: 10px; fill: var(--scale-blue); font-weight: 700; }
+.prot-on .prot-in { fill: var(--scale-blue); } .prot-dim { opacity: .3; }
 
 /* time */
 .tl-line { stroke: var(--ink); stroke-width: 3; }
@@ -423,3 +433,16 @@ footer .wrap { padding-block: 0 28px; color: var(--muted); font-size: .8rem; dis
 .work { font-family: var(--f-school); font-size: 1.15em; margin: 0; }
 .chk { display: flex; flex-wrap: wrap; gap: 8px; }
 .chk .pill { font-size: .95em; padding: 8px 16px; }
+
+/* Pastel touches */
+.tile .stage, .tool .stage { border-color: var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.seg button.has::after { background: var(--c-sr); }
+.catbtn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.tile.done { background: var(--done-bg); border-color: var(--ok); border-top-color: var(--pas-mint); }
+.ans { background: var(--hi-soft); border-left-color: var(--hi); }
+.tt th { background: var(--pas-lav); color: #2D2A3E; }
+.tt tr.on td { background: var(--pas-butter); }
+.knob { fill: var(--accent); }
+.hb-fill { fill: var(--fill); }
+.li-box { border-top: 5px solid var(--pas-pink); }

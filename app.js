@@ -183,7 +183,7 @@
     const box = h("div", { class: "tool" });
     let cur = 0;
     const got = t.shapes.map(() => -1);
-    const cols = ["#FFD8C2", "#CFE8FF", "#D9F2DF", "#EBDDFB"];
+    const cols = ["var(--pas-peach)", "var(--pas-sky)", "var(--pas-mint)", "var(--pas-pink)"];
     const btns = t.cats.map((c, i) => h("button", { class: "catbtn", "aria-pressed": i === 0 ? "true" : "false", onclick: () => { cur = i; btns.forEach((b, j) => b.setAttribute("aria-pressed", j === i ? "true" : "false")); } }, [h("i", { style: "background:" + cols[i] }), c + " ", h("b", {}, "0")]));
     const polys = [], tags = [];
     const svg = shapeGrid(t.shapes, t.cols || 3, (sh, i, g, poly, tag) => {
@@ -241,10 +241,10 @@
     const box = h("div", { class: "tool" });
     const svg = svgBox(t.w || 400, t.h || 320);
     const sh = t.shape, c = t.center;
-    svg.append(s("polygon", { points: sh.pts.map(p => p.join(",")).join(" "), fill: "none", stroke: "#9AA7C2", "stroke-width": 3, "stroke-dasharray": "6 6" }));
+    svg.append(s("polygon", { points: sh.pts.map(p => p.join(",")).join(" "), fill: "none", style: "stroke:var(--muted)", "stroke-width": 3, "stroke-dasharray": "6 6" }));
     const g = s("g", { style: "transition: transform .7s ease; transform-origin: " + c[0] + "px " + c[1] + "px; transform-box: view-box" });
     g.append(s("polygon", { points: sh.pts.map(p => p.join(",")).join(" "), class: "shp" })); marks(g, sh.pts, sh);
-    g.append(s("circle", { cx: sh.pts[0][0], cy: sh.pts[0][1], r: 9, fill: "#E5484D" }));
+    g.append(s("circle", { cx: sh.pts[0][0], cy: sh.pts[0][1], r: 9, style: "fill:var(--pin)" }));
     svg.append(g, s("circle", { cx: c[0], cy: c[1], r: 5, fill: "#17233F" }));
     let turned = 0, matches = 0;
     const out = h("p", { class: "readout" }, "Turned 0°. Matches so far: 0");
@@ -341,7 +341,7 @@
     if (t.readout !== "none") box.append(big);
     let inp = null;
     if (t.input) { inp = h("input", { class: "inp", inputmode: "decimal", "aria-label": "Size in degrees" }); box.append(h("div", { class: "fields" }, h("label", { class: "field" }, [h("span", {}, t.input), inp, h("span", { class: "unit" }, "°")]))); }
-    if (!t.fixed) box.append(h("p", { class: "ph" }, "Drag the blue dot to move the arm."));
+    if (!t.fixed) box.append(h("p", { class: "ph" }, "Drag the purple dot to move the arm."));
     draw();
     const api = { el: box };
     if (t.target != null || t.input) {
@@ -401,7 +401,7 @@
     box.append(h("div", { class: "stage" }, svg), sum);
     let inp = null;
     if (t.input) { inp = h("input", { class: "inp", inputmode: "decimal", "aria-label": "Missing angle" }); box.append(h("div", { class: "fields" }, h("label", { class: "field" }, [h("span", {}, t.input), inp, h("span", { class: "unit" }, "°")]))); }
-    if (!t.fixed) box.append(h("p", { class: "ph" }, "Drag a blue dot to move a ray. The angles always add to " + (point ? "360°" : "180°") + "."));
+    if (!t.fixed) box.append(h("p", { class: "ph" }, "Drag a purple dot to move a ray. The angles always add to " + (point ? "360°" : "180°") + "."));
     draw();
     const api = { el: box, show() { revealed = true; draw(); if (inp) { inp.value = t.answer; inp.className = "inp ok"; } } };
     if (inp) api.check = () => { const r = same(inp.value, t.answer); inp.className = "inp " + (r ? "ok" : "no"); if (r) { revealed = true; draw(); } return r; };
@@ -412,17 +412,17 @@
   TOOLS.day24 = function (t) {
     const box = h("div", { class: "tool" });
     const svg = svgBox(820, 190), x0 = 30, x1 = 790, X = m => x0 + (x1 - x0) * m / 1440;
-    svg.append(s("rect", { x: x0, y: 70, width: X(720) - x0, height: 40, fill: "#E3E9FD" }), s("rect", { x: X(720), y: 70, width: x1 - X(720), height: 40, fill: "#FFF6C7" }));
+    svg.append(s("rect", { x: x0, y: 70, width: X(720) - x0, height: 40, style: "fill:var(--pas-lav)" }), s("rect", { x: X(720), y: 70, width: x1 - X(720), height: 40, style: "fill:var(--pas-peach)" }));
     svg.append(s("text", { x: X(360), y: 96, "text-anchor": "middle", class: "tl-lab", text: "am" }), s("text", { x: X(1080), y: 96, "text-anchor": "middle", class: "tl-lab", text: "pm" }));
     for (let hh = 0; hh <= 24; hh++) {
       const x = X(hh * 60);
       svg.append(s("line", { x1: x, y1: 66, x2: x, y2: 114, class: "tl-tick", "stroke-width": hh % 6 ? 1.5 : 3 }));
       svg.append(s("text", { x, y: 56, "text-anchor": "middle", style: "font-size:13px;font-weight:700", text: String(hh % 12 === 0 ? 12 : hh % 12) }));
-      svg.append(s("text", { x, y: 134, "text-anchor": "middle", style: "font-size:13px;font-weight:700;fill:#2449D8", text: String(hh).padStart(2, "0") }));
+      svg.append(s("text", { x, y: 134, "text-anchor": "middle", style: "font-size:13px;font-weight:700;fill:var(--scale-blue)", text: String(hh).padStart(2, "0") }));
     }
     svg.append(s("text", { x: x0, y: 30, style: "font-size:14px;font-weight:700", text: "midnight" }), s("text", { x: X(720), y: 30, "text-anchor": "middle", style: "font-size:14px;font-weight:700", text: "midday" }), s("text", { x: x1, y: 30, "text-anchor": "end", style: "font-size:14px;font-weight:700", text: "midnight" }));
     svg.append(s("text", { x: x0, y: 165, style: "font-size:13px;fill:#5A6885", text: "12-hour time above the line · 24-hour time below the line" }));
-    const pin = s("path", { fill: "#E5484D" }); svg.append(pin);
+    const pin = s("path", { style: "fill:var(--pin)" }); svg.append(pin);
     let m = t.start || 940;
     const out = h("p", { class: "readout big" });
     const sl = h("input", { type: "range", min: 0, max: 1435, step: 5, value: m, class: "slider", "aria-label": "Time of day", oninput: e => { m = +e.target.value; draw(); } });
@@ -451,12 +451,12 @@
       const tick = (m, txt, col) => { g.append(s("line", { x1: X(m), y1: 140, x2: X(m), y2: 160, class: "tl-tick" })); g.append(s("text", { x: X(m), y: ly(X(m)), "text-anchor": "middle", class: "tl-lab", style: col ? "fill:" + col : "", text: txt })); };
       tick(t.start, clock(t.start, fmt));
       const reached = hops.length && cur() === t.end;
-      if (!t.hideEnd || reached) tick(t.end, clock(t.end, fmt), "#1B8A55"); else tick(t.end, "?", "#1B8A55");
+      if (!t.hideEnd || reached) tick(t.end, clock(t.end, fmt), "var(--ok)"); else tick(t.end, "?", "var(--ok)");
       let at = t.start;
       hops.forEach((hp, i) => {
         const nx = at + dir * hp, a = X(at), b = X(nx), mid = (a + b) / 2, ht = Math.min(95, 24 + Math.abs(b - a) * 0.35);
         g.append(s("path", { d: "M" + a + " 146 Q" + mid + " " + (146 - ht * 2) + " " + b + " 146", class: "tl-jump" }));
-        g.append(s("path", { d: "M" + b + " 146 l" + (dir > 0 ? -12 : 12) + " -6 l1 12 z", fill: "#2449D8" }));
+        g.append(s("path", { d: "M" + b + " 146 l" + (dir > 0 ? -12 : 12) + " -6 l1 12 z", style: "fill:var(--accent)" }));
         g.append(s("text", { x: mid, y: 146 - ht - 8, "text-anchor": "middle", class: "tl-jlab", text: (dir > 0 ? "+" : "−") + hm(hp) }));
         if (nx !== t.end && nx !== t.start) { g.append(s("line", { x1: b, y1: 142, x2: b, y2: 158, class: "tl-tick" })); g.append(s("text", { x: b, y: ly(b), "text-anchor": "middle", class: "tl-lab", style: "font-size:14px", text: clock(nx, fmt) })); }
         at = nx;
@@ -498,9 +498,9 @@
     const fill = s("rect", { x: x0, y: 40, height: 60, class: "hb-fill" });
     svg.append(fill);
     for (let m = 0; m <= max; m += 60) svg.append(s("rect", { x: X(m), y: 40, width: Math.min(X(m + 60), x1) - X(m), height: 60, class: "hb-box" }));
-    for (let m = 0; m <= max; m += (t.tenths ? 6 : 5)) { const q = m % 15 === 0; svg.append(s("line", { x1: X(m), y1: q ? 30 : 92, x2: X(m), y2: q ? 110 : 100, stroke: q ? "#C4372C" : "#17233F", "stroke-width": q ? 3 : 1.5 })); }
+    for (let m = 0; m <= max; m += (t.tenths ? 6 : 5)) { const q = m % 15 === 0; svg.append(s("line", { x1: X(m), y1: q ? 30 : 92, x2: X(m), y2: q ? 110 : 100, style: "stroke:" + (q ? "var(--pin)" : "var(--ink)"), "stroke-width": q ? 3.5 : 1.5 })); }
     for (let m = 0; m <= max; m += t.tenths ? 6 : 15) svg.append(s("text", { x: X(m), y: 130, "text-anchor": "middle", style: "font-size:14px;font-weight:700", text: m % 60 === 0 && m ? (m / 60) + " h" : String(m % 60) }));
-    if (t.tenths) for (let m = 0; m <= max; m += 6) svg.append(s("text", { x: X(m), y: 155, "text-anchor": "middle", style: "font-size:13px;font-weight:700;fill:#2449D8", text: String(+(m / 60).toFixed(1)) }));
+    if (t.tenths) for (let m = 0; m <= max; m += 6) svg.append(s("text", { x: X(m), y: 155, "text-anchor": "middle", style: "font-size:13px;font-weight:700;fill:var(--scale-blue)", text: String(+(m / 60).toFixed(1)) }));
     let m = t.start || 30;
     const out = h("div", { class: "readout big" });
     const frac = { 15: "[1/4]", 30: "[1/2]", 45: "[3/4]" };
@@ -513,7 +513,7 @@
     }
     const sl = h("input", { type: "range", min: 0, max, step, value: m, class: "slider", "aria-label": "Minutes", oninput: e => { m = +e.target.value; draw(); } });
     draw();
-    box.append(h("div", { class: "stage" }, svg), sl, out, h("p", { class: "ph" }, t.tenths ? "Every 6 minutes is one tenth of an hour (0.1)." : "Slide to change the number of minutes. Red marks show the quarter hours."));
+    box.append(h("div", { class: "stage" }, svg), sl, out, h("p", { class: "ph" }, t.tenths ? "Every 6 minutes is one tenth of an hour (0.1)." : "Slide to change the number of minutes. Pink marks show the quarter hours."));
     return { el: box, show() { if (t.answerAt != null) { m = t.answerAt; sl.value = m; draw(); } } };
   };
 
@@ -626,7 +626,7 @@
   function markDone(i) { if (st.part !== "wedo") return; const k = stepKey(i); if (!done.has(k)) { done.add(k); save(); justDone = k; } }
   function confetti(t) {
     const c = h("div", { class: "confetti" });
-    const cols = ["#2449D8", "#FFD93D", "#1B8A55", "#E5484D", "#7B3FC4", "#F2994A"];
+    const cols = ["#B7A8FF", "#FFC9DE", "#9EE0C9", "#FFD3B5", "#A9CFF5", "#FFE89A"];
     for (let k = 0; k < 36; k++) { const a = Math.random() * Math.PI * 2, r = 80 + Math.random() * 160; c.append(h("i", { style: "--x:" + Math.cos(a) * r + "px;--y:" + Math.sin(a) * r + "px;--r:" + (Math.random() * 720 - 360) + "deg;--d:" + Math.random() * 0.2 + "s;background:" + cols[k % cols.length] })); }
     t.append(c); t.classList.add("pop"); setTimeout(() => c.remove(), 1800);
   }

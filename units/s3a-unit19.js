@@ -35,7 +35,7 @@
     const a = k * Math.PI / 180, l = k % 10 === 0 ? 0 : 6;
     spokes += '<line x1="' + (200 + 170 * Math.cos(a)).toFixed(1) + '" y1="' + (200 - 170 * Math.sin(a)).toFixed(1) + '" x2="' + (200 + (176 + l) * Math.cos(a)).toFixed(1) + '" y2="' + (200 - (176 + l) * Math.sin(a)).toFixed(1) + '" stroke="#17233F" stroke-width="0.8"/>';
   }
-  const NUMBERLESS = '<svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="182" fill="#FFF6C7" stroke="#17233F" stroke-width="2"/>' + spokes +
+  const NUMBERLESS = '<svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="182" fill="#FFF4CC" stroke="#2D2A3E" stroke-width="2"/>' + spokes +
     '<text x="380" y="196" text-anchor="end" style="font-size:16px;font-weight:700">0°</text><text x="206" y="42" style="font-size:16px;font-weight:700">90°</text><text x="22" y="196" style="font-size:16px;font-weight:700">180°</text><text x="206" y="372" style="font-size:16px;font-weight:700">270°</text></svg>';
 
   const TIMETABLE = [["Sydney", "07:00"], ["Gosford", "08:30"], ["Newcastle", "09:30"], ["Gloucester", "11:30"], ["Wauchope", "13:45"], ["Kempsey", "14:30"], ["Coffs Harbour", "16:00"], ["Grafton", "17:15"], ["Casino", "18:45"]];

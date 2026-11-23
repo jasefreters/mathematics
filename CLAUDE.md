@@ -1,6 +1,6 @@
 # Maths Lessons — guidance for adding content
 
-Static site (GitHub Pages from `main`): `index.html`, `styles.css`, `app.js`, one file per unit in `units/`. It shares the look of The Daily Dash (`jasefreters/mathswarmup`): keep the same colours, fonts, top bar, cards and teacher tools.
+Static site (GitHub Pages from `main`): `index.html`, `styles.css`, `app.js`, one file per unit in `units/`. It shares the layout, fonts, top bar, cards and teacher tools of The Daily Dash (`jasefreters/mathswarmup`), but has its own pastel colour scheme: cream paper, lavender for I do, mint for We do, peach and pink accents. Colours live in the `:root` variables at the top of `styles.css` (including `--pas-*` pastels, `--scale-blue` for the protractor's inner scale, `--arc-*` and `--reflex-*` for angle arcs). Use those variables rather than hard-coded colours, and keep text dark enough to read on a projector.
 
 ## Lesson structure
 
