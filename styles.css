@@ -451,3 +451,24 @@ footer .wrap { padding-block: 0 28px; color: var(--muted); font-size: .8rem; dis
 .knob { fill: var(--accent); }
 .hb-fill { fill: var(--fill); }
 .li-box { border-top: 6px solid var(--pas-pink); }
+
+/* Unit 20: routes (match the English unit: Dome, Surface, Orbit) */
+.route { font-size: .74rem; font-weight: 800; letter-spacing: .02em; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+.route.r-dome { background: var(--pas-mint); color: #1C6E5C; }
+.route.r-surface { background: var(--pas-peach); color: #A9461A; }
+.route.r-orbit { background: var(--pas-sky); color: #23407A; }
+.route.r-all { background: var(--sunk); color: var(--muted); }
+.board .route { font-size: .9rem; }
+/* Unit 20: number line, coordinate plane, 100 grid */
+.pl-grid { stroke: var(--line); stroke-width: 1.2; }
+.pl-axis { stroke: var(--ink); stroke-width: 2.5; }
+.pl-num { font-weight: 700; font-size: 14px; fill: var(--ink); }
+.pl-name { font-weight: 800; font-style: italic; font-size: 17px; fill: var(--ink); }
+.pl-pt { fill: var(--pin); stroke: var(--ink); stroke-width: 2; }
+.pl-pick { fill: var(--accent); stroke: var(--ink); stroke-width: 2; }
+.pl-lab { font-weight: 800; font-size: 16px; fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 4px; }
+.g100 { fill: var(--card); stroke: var(--line); stroke-width: 1; }
+.g100.on { fill: var(--pas-peach); }
+.g100-edge { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+.g100-stage svg { max-width: 320px; margin: 0 auto; display: block; }
+.tool.bad .stage { border-color: var(--bad); }

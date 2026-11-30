@@ -571,6 +571,128 @@
     };
   };
 
+  // Integer number line: tap a whole number. With `start`, a jump is drawn from the start to the tapped number.
+  TOOLS.nline = function (t) {
+    const box = h("div", { class: "tool" });
+    const lo = t.lo, hi = t.hi, x0 = 40, x1 = 780, X = v => x0 + (x1 - x0) * (v - lo) / (hi - lo);
+    const svg = svgBox(820, 170), g = s("g", {}); svg.append(g);
+    const out = h("p", { class: "readout big" });
+    let at = null;
+    const fmtN = v => (v < 0 ? "−" + (-v) : String(v));
+    function draw() {
+      g.innerHTML = "";
+      g.append(s("line", { x1: x0 - 25, y1: 120, x2: x1 + 25, y2: 120, class: "tl-line" }));
+      for (let v = lo; v <= hi; v++) {
+        const big = v === 0;
+        g.append(s("line", { x1: X(v), y1: big ? 106 : 111, x2: X(v), y2: big ? 134 : 129, class: "tl-tick" }));
+        if ((hi - lo) <= 20 || v % 5 === 0) g.append(s("text", { x: X(v), y: 156, "text-anchor": "middle", class: "tl-lab", style: big ? "font-weight:800" : "", text: fmtN(v) }));
+        if (t.tap) g.append(s("rect", { x: X(v) - (x1 - x0) / (hi - lo) / 2, y: 60, width: (x1 - x0) / (hi - lo), height: 100, fill: "transparent", style: "cursor:pointer", onclick: () => { at = v; draw(); } }));
+      }
+      (t.jumps || []).forEach(j => arc(j[0], j[1], j[2]));
+      if (t.start != null) g.append(s("circle", { cx: X(t.start), cy: 120, r: 9, style: "fill:var(--accent);stroke:var(--ink);stroke-width:2" }));
+      if (at != null) {
+        if (t.start != null && at !== t.start) {
+          if (t.start > 0 && at < 0) { arc(t.start, 0, "−" + t.start); arc(0, at, "−" + (-at)); }
+          else arc(t.start, at, (at > t.start ? "+" : "−") + Math.abs(at - t.start));
+        }
+        g.append(s("circle", { cx: X(at), cy: 120, r: 10, style: "fill:var(--pin);stroke:var(--ink);stroke-width:2" }));
+      }
+      out.innerHTML = at == null ? '<span class="sub">' + (t.tap ? "Tap a number on the line" : "") + "</span>" :
+        (t.start != null ? fmtN(t.start) + (at >= t.start ? " + " : " − ") + Math.abs(at - t.start) + " = " + fmtN(at) : fmtN(at) + (Number.isInteger(at) ? '<span class="sub">' + (at < 0 ? "a negative integer" : at === 0 ? "zero – neither positive nor negative" : "a positive integer") + "</span>" : ""));
+    }
+    function arc(a, b, lab) {
+      const xa = X(a), xb = X(b), mid = (xa + xb) / 2, ht = Math.min(48, 14 + Math.abs(xb - xa) * 0.18);
+      g.append(s("path", { d: "M" + xa + " 114 Q" + mid + " " + (114 - ht * 2) + " " + xb + " 114", class: "tl-jump" }));
+      g.append(s("path", { d: "M" + xb + " 114 l" + (xb < xa ? 12 : -12) + " -6 l-1 12 z", style: "fill:var(--accent)" }));
+      if (lab) g.append(s("text", { x: mid, y: 114 - ht - 8, "text-anchor": "middle", class: "tl-jlab", text: lab }));
+    }
+    draw();
+    box.append(h("div", { class: "stage" }, svg), out);
+    const r = { el: box };
+    if (t.target != null) {
+      r.check = () => { const ok = at === t.target; box.classList.toggle("bad", !ok); return ok; };
+      r.show = () => { at = t.target; draw(); };
+    }
+    return r;
+  };
+
+  // Coordinate plane: the lines are numbered. Tap an intersection to plot a point.
+  TOOLS.plane = function (t) {
+    const box = h("div", { class: "tool" });
+    const lo = t.lo, hi = t.hi, ylo = t.ylo != null ? t.ylo : lo, yhi = t.yhi != null ? t.yhi : hi;
+    const W = 440, pad = 40, c = (W - 2 * pad) / (hi - lo), H = 2 * pad + c * (yhi - ylo);
+    const X = v => pad + (v - lo) * c, Y = v => pad + (yhi - v) * c;
+    const svg = svgBox(W, H, "plane"), g = s("g", {}); svg.append(g);
+    const out = h("p", { class: "readout big" });
+    const fmtN = v => (v < 0 ? "−" + (-v) : String(v));
+    let at = null;
+    function draw() {
+      g.innerHTML = "";
+      for (let v = lo; v <= hi; v++) g.append(s("line", { x1: X(v), y1: Y(ylo), x2: X(v), y2: Y(yhi), class: "pl-grid" }));
+      for (let v = ylo; v <= yhi; v++) g.append(s("line", { x1: X(lo), y1: Y(v), x2: X(hi), y2: Y(v), class: "pl-grid" }));
+      const ox = lo <= 0 ? X(0) : X(lo), oy = ylo <= 0 ? Y(0) : Y(ylo);
+      g.append(s("line", { x1: X(lo) - 8, y1: oy, x2: X(hi) + 12, y2: oy, class: "pl-axis" }));
+      g.append(s("line", { x1: ox, y1: Y(ylo) + 8, x2: ox, y2: Y(yhi) - 12, class: "pl-axis" }));
+      g.append(s("text", { x: X(hi) + 16, y: oy + 6, class: "pl-name", text: "x" }));
+      g.append(s("text", { x: ox - 5, y: Y(yhi) - 16, class: "pl-name", text: "y" }));
+      for (let v = lo; v <= hi; v++) if (!(v === 0 && lo < 0)) g.append(s("text", { x: X(v), y: oy + 20, "text-anchor": "middle", class: "pl-num", text: fmtN(v) }));
+      for (let v = ylo; v <= yhi; v++) if (v !== 0) g.append(s("text", { x: ox - 8, y: Y(v) + 5, "text-anchor": "end", class: "pl-num", text: fmtN(v) }));
+      g.append(s("text", { x: ox - 8, y: oy + 20, "text-anchor": "end", class: "pl-num", text: "0" }));
+      (t.points || []).forEach(p => {
+        g.append(s("circle", { cx: X(p[0]), cy: Y(p[1]), r: 8, class: "pl-pt" }));
+        if (p[2]) g.append(s("text", { x: X(p[0]) + 10, y: Y(p[1]) - 10, class: "pl-lab", text: p[2] }));
+      });
+      if (at) {
+        g.append(s("circle", { cx: X(at[0]), cy: Y(at[1]), r: 9, class: "pl-pick" }));
+        g.append(s("text", { x: X(at[0]) + 11, y: Y(at[1]) - 11, class: "pl-lab", text: "(" + fmtN(at[0]) + ", " + fmtN(at[1]) + ")" }));
+      }
+      out.innerHTML = at ? "(" + fmtN(at[0]) + ", " + fmtN(at[1]) + ')<span class="sub">' + (at[0] < 0 ? "left " + (-at[0]) : "across " + at[0]) + ", then " + (at[1] < 0 ? "down " + (-at[1]) : "up " + at[1]) + "</span>" : (t.tap ? '<span class="sub">Tap where two lines cross</span>' : "");
+    }
+    if (t.tap) svg.addEventListener("click", e => {
+      const p = svgPoint(svg, e);
+      const x = Math.round((p.x - pad) / c) + lo, y = yhi - Math.round((p.y - pad) / c);
+      if (x < lo || x > hi || y < ylo || y > yhi) return;
+      at = [x, y]; draw();
+    });
+    draw();
+    box.append(h("div", { class: "stage" }, svg));
+    if (t.tap) box.append(out);
+    const r = { el: box };
+    if (t.target) {
+      r.check = () => { const ok = !!at && at[0] === t.target[0] && at[1] === t.target[1]; box.classList.toggle("bad", !ok); return ok; };
+      r.show = () => { at = t.target.slice(); draw(); };
+    }
+    return r;
+  };
+
+  // 100 grid: tap squares to shade them and see the fraction, decimal and percentage.
+  TOOLS.grid100 = function (t) {
+    const box = h("div", { class: "tool" });
+    const svg = svgBox(320, 320), on = new Set();
+    for (let i = 0; i < (t.start || 0); i++) on.add(i);
+    const cells = [];
+    for (let i = 0; i < 100; i++) {
+      const col = Math.floor(i / 10), row = i % 10;
+      const r = s("rect", { x: 10 + col * 30, y: 10 + row * 30, width: 30, height: 30, class: "g100", style: t.tap ? "cursor:pointer" : "" });
+      if (t.tap) r.addEventListener("click", () => { on.has(i) ? on.delete(i) : on.add(i); paint(); });
+      svg.append(r); cells.push(r);
+    }
+    svg.append(s("rect", { x: 10, y: 10, width: 300, height: 300, class: "g100-edge" }));
+    const out = h("p", { class: "readout big" });
+    function paint() {
+      cells.forEach((r, i) => r.classList.toggle("on", on.has(i)));
+      const n = on.size;
+      out.innerHTML = t.tap ? rich("[" + n + "/100] = " + (n / 100).toString() + " = " + n + "%") : "";
+    }
+    const ctrl = t.tap ? h("div", { class: "ctrl" }, [h("button", { class: "btn", onclick: () => { on.clear(); for (let i = 0; i < 10; i++) on.add(i); paint(); } }, "10%"),
+      h("button", { class: "btn", onclick: () => { on.clear(); for (let i = 0; i < 25; i++) on.add(i); paint(); } }, "25%"),
+      h("button", { class: "btn", onclick: () => { on.clear(); for (let i = 0; i < 50; i++) on.add(i); paint(); } }, "50%"),
+      h("button", { class: "btn", onclick: () => { on.clear(); paint(); } }, "Clear")]) : null;
+    paint();
+    box.append(h("div", { class: "stage g100-stage" }, svg), ctrl, out);
+    return { el: box };
+  };
+
   // A still picture.
   TOOLS.figure = function (t) { return { el: h("div", { class: "tool" }, h("div", { class: "stage" }, figure(t))) }; };
 
@@ -593,11 +715,12 @@
 
   // ------------------------------------------------------------ rendering
   const HINTS = { Watch: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', Drag: '<path d="M12 2v20M2 12h20M12 2l-3 3M12 2l3 3M12 22l-3-3M12 22l3-3M2 12l3-3M2 12l3 3M22 12l-3-3M22 12l-3 3"/>', Tap: '<path d="M9 11V5a2 2 0 0 1 4 0v6M13 11V9a2 2 0 0 1 4 0v4c0 4-2 8-6 8s-6-3-6-6v-2a2 2 0 0 1 4 0"/>', Type: '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>', Discuss: '<path d="M21 12a8 8 0 0 1-11.5 7.2L3 21l1.8-6.5A8 8 0 1 1 21 12z"/>' };
+  const ROUTE = { dome: "● Dome route", surface: "■ Surface route", orbit: "◆ Orbit route", all: "All routes" };
   function tile(step, i, big) {
     const isWe = st.part === "wedo";
     const t = h("article", { class: "tile " + (isWe ? "t-wedo" : "t-ido"), tabindex: big ? null : 0 });
     if (!big && done.has(stepKey(i))) t.classList.add("done");
-    t.append(h("div", { class: "tile-head" }, [h("span", { class: "num" }, String(i + 1)), h("span", { class: "chip" }, isWe ? "We do" : "I do"),
+    t.append(h("div", { class: "tile-head" }, [h("span", { class: "num" }, String(i + 1)), h("span", { class: "chip" }, isWe ? "We do" : "I do"), step.route ? h("span", { class: "route r-" + step.route }, ROUTE[step.route]) : null,
       h("span", { class: "hint", html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' + (HINTS[step.hint] || HINTS.Watch) + "</svg>" + (step.hint || "Watch") })]));
     const q = h("div", { class: "q" });
     q.append(h("h3", {}, step.title));
