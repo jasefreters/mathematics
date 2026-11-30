@@ -536,9 +536,27 @@
    "sc": [
     "I can share equally and name each share.",
     "I can write a division as a fraction.",
-    "I can show division answers as fractions and mixed numbers."
+    "I can explain why division and fractions are linked."
    ],
    "ido": [
+    {
+     "title": "One whole, equal parts",
+     "hint": "Watch",
+     "say": "A fraction is part of **one whole**. The bottom number says how many equal parts the whole is cut into.",
+     "tool": {
+      "kind": "steps",
+      "fig": {
+       "svg": "<svg viewBox=\"0 0 600 80\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:inherit\"><line x1=\"20\" y1=\"42\" x2=\"580\" y2=\"42\" style=\"stroke:var(--ink);stroke-width:2.5\"/><line x1=\"30.0\" y1=\"31\" x2=\"30.0\" y2=\"53\" style=\"stroke:var(--ink);stroke-width:2.5\"/><text x=\"30.0\" y=\"72\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:800;fill:var(--ink)\">0</text><line x1=\"165.0\" y1=\"35\" x2=\"165.0\" y2=\"49\" style=\"stroke:var(--ink);stroke-width:1.6\"/><text x=\"165.0\" y=\"72\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:600;fill:var(--ink)\">¼</text><line x1=\"300.0\" y1=\"35\" x2=\"300.0\" y2=\"49\" style=\"stroke:var(--ink);stroke-width:1.6\"/><text x=\"300.0\" y=\"72\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:600;fill:var(--ink)\">2/4</text><line x1=\"435.0\" y1=\"35\" x2=\"435.0\" y2=\"49\" style=\"stroke:var(--ink);stroke-width:1.6\"/><text x=\"435.0\" y=\"72\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:600;fill:var(--ink)\">¾</text><line x1=\"570.0\" y1=\"31\" x2=\"570.0\" y2=\"53\" style=\"stroke:var(--ink);stroke-width:2.5\"/><text x=\"570.0\" y=\"72\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:800;fill:var(--ink)\">1</text></svg>"
+      },
+      "items": [
+       "0 to 1 is **one whole**.",
+       "Cut it into **4** equal parts: quarters.",
+       "1 ÷ 4 = [1/4]: one whole shared by 4.",
+       "Count the jumps: [1/4], [2/4], [3/4], then [4/4] = 1 whole."
+      ]
+     },
+     "answer": "Display Resource 20 – fraction wall. More parts means smaller parts."
+    },
     {
      "title": "Walter's claim",
      "hint": "Watch",
@@ -573,24 +591,6 @@
      "answer": "Display Resource 22 – dividing jellybeans."
     },
     {
-     "title": "More than one whole",
-     "hint": "Watch",
-     "say": "5 pizzas shared among 4 people.",
-     "tool": {
-      "kind": "steps",
-      "fig": {
-       "svg": "<svg viewBox=\"0 0 540 102\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto\"><path d=\"M53.0 51.0 L53.0 6.0 A45.0 45.0 0 0 1 98.0 51.0 Z\" style=\"fill:var(--pas-peach);stroke:var(--ink);stroke-width:2\"/><path d=\"M53.0 51.0 L98.0 51.0 A45.0 45.0 0 0 1 53.0 96.0 Z\" style=\"fill:var(--pas-peach);stroke:var(--ink);stroke-width:2\"/><path d=\"M53.0 51.0 L53.0 96.0 A45.0 45.0 0 0 1 8.0 51.0 Z\" style=\"fill:var(--pas-peach);stroke:var(--ink);stroke-width:2\"/><path d=\"M53.0 51.0 L8.0 51.0 A45.0 45.0 0 0 1 53.0 6.0 Z\" style=\"fill:var(--pas-peach);stroke:var(--ink);stroke-width:2\"/><path d=\"M159.0 51.0 L159.0 6.0 A45.0 45.0 0 0 1 204.0 51.0 Z\" style=\"fill:var(--pas-peach);stroke:var(--ink);stroke-width:2\"/><path d=\"M159.0 51.0 L204.0 51.0 A45.0 45.0 0 0 1 159.0 96.0 Z\" style=\"fill:var(--card);stroke:var(--ink);stroke-width:2\"/><path d=\"M159.0 51.0 L159.0 96.0 A45.0 45.0 0 0 1 114.0 51.0 Z\" style=\"fill:var(--card);stroke:var(--ink);stroke-width:2\"/><path d=\"M159.0 51.0 L114.0 51.0 A45.0 45.0 0 0 1 159.0 6.0 Z\" style=\"fill:var(--card);stroke:var(--ink);stroke-width:2\"/><path d=\"M265.0 51.0 L265.0 6.0 A45.0 45.0 0 0 1 310.0 51.0 Z\" style=\"fill:var(--card);stroke:var(--ink);stroke-width:2\"/><path d=\"M265.0 51.0 L310.0 51.0 A45.0 45.0 0 0 1 265.0 96.0 Z\" style=\"fill:var(--card);stroke:var(--ink);stroke-width:2\"/><path d=\"M265.0 51.0 L265.0 96.0 A45.0 45.0 0 0 1 220.0 51.0 Z\" style=\"fill:var(--card);stroke:var(--ink);stroke-width:2\"/><path d=\"M265.0 51.0 L220.0 51.0 A45.0 45.0 0 0 1 265.0 6.0 Z\" style=\"fill:var(--card);stroke:var(--ink);stroke-width:2\"/><path d=\"M371.0 51.0 L371.0 6.0 A45.0 45.0 0 0 1 416.0 51.0 Z\" style=\"fill:var(--card);stroke:var(--ink);stroke-width:2\"/><path d=\"M371.0 51.0 L416.0 51.0 A45.0 45.0 0 0 1 371.0 96.0 Z\" style=\"fill:var(--card);stroke:var(--ink);stroke-width:2\"/><path d=\"M371.0 51.0 L371.0 96.0 A45.0 45.0 0 0 1 326.0 51.0 Z\" style=\"fill:var(--card);stroke:var(--ink);stroke-width:2\"/><path d=\"M371.0 51.0 L326.0 51.0 A45.0 45.0 0 0 1 371.0 6.0 Z\" style=\"fill:var(--card);stroke:var(--ink);stroke-width:2\"/><path d=\"M477.0 51.0 L477.0 6.0 A45.0 45.0 0 0 1 522.0 51.0 Z\" style=\"fill:var(--card);stroke:var(--ink);stroke-width:2\"/><path d=\"M477.0 51.0 L522.0 51.0 A45.0 45.0 0 0 1 477.0 96.0 Z\" style=\"fill:var(--card);stroke:var(--ink);stroke-width:2\"/><path d=\"M477.0 51.0 L477.0 96.0 A45.0 45.0 0 0 1 432.0 51.0 Z\" style=\"fill:var(--card);stroke:var(--ink);stroke-width:2\"/><path d=\"M477.0 51.0 L432.0 51.0 A45.0 45.0 0 0 1 477.0 6.0 Z\" style=\"fill:var(--card);stroke:var(--ink);stroke-width:2\"/></svg>"
-      },
-      "items": [
-       "5 ÷ 4 = [5/4].",
-       "4 quarters make 1 whole, with 1 quarter left.",
-       "[5/4] = 1 [1/4] pizzas each.",
-       "When the top number is bigger, each share is **more than 1 whole**."
-      ]
-     },
-     "answer": "Display Resource 24 – Which is equivalent?"
-    },
-    {
      "title": "Less than one whole",
      "hint": "Discuss",
      "say": "Is 5 ÷ 6 more or less than 1 whole? How do you know?",
@@ -603,7 +603,7 @@
        "When the top number is smaller, each share is less than 1 whole."
       ]
      },
-     "answer": "Compare with [6/5] = 1 [1/5]."
+     "answer": "Tomorrow: what happens when the top number is bigger."
     }
    ],
    "wedo": [
@@ -659,6 +659,166 @@
     },
     {
      "route": "orbit",
+     "title": "Place it on the line",
+     "hint": "Type",
+     "say": "Write 3 ÷ 5 as a fraction. How many equal parts do you split 0 to 1 into, and how many parts do you count from 0?",
+     "tool": [
+      {
+       "kind": "figure",
+       "svg": "<svg viewBox=\"0 0 600 80\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:inherit\"><line x1=\"20\" y1=\"42\" x2=\"580\" y2=\"42\" style=\"stroke:var(--ink);stroke-width:2.5\"/><line x1=\"30.0\" y1=\"31\" x2=\"30.0\" y2=\"53\" style=\"stroke:var(--ink);stroke-width:2.5\"/><text x=\"30.0\" y=\"72\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:800;fill:var(--ink)\">0</text><line x1=\"138.0\" y1=\"35\" x2=\"138.0\" y2=\"49\" style=\"stroke:var(--ink);stroke-width:1.6\"/><line x1=\"246.0\" y1=\"35\" x2=\"246.0\" y2=\"49\" style=\"stroke:var(--ink);stroke-width:1.6\"/><line x1=\"354.0\" y1=\"35\" x2=\"354.0\" y2=\"49\" style=\"stroke:var(--ink);stroke-width:1.6\"/><line x1=\"462.0\" y1=\"35\" x2=\"462.0\" y2=\"49\" style=\"stroke:var(--ink);stroke-width:1.6\"/><line x1=\"570.0\" y1=\"31\" x2=\"570.0\" y2=\"53\" style=\"stroke:var(--ink);stroke-width:2.5\"/><text x=\"570.0\" y=\"72\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:800;fill:var(--ink)\">1</text></svg>"
+      },
+      {
+       "kind": "inputs",
+       "fields": [
+        {
+         "label": "Fraction:",
+         "ans": [
+          "3/5"
+         ],
+         "text": true
+        },
+        {
+         "label": "Equal parts:",
+         "ans": [
+          5
+         ]
+        },
+        {
+         "label": "Count:",
+         "ans": [
+          3
+         ]
+        }
+       ]
+      }
+     ],
+     "answer": "3 ÷ 5 = [3/5]. Split 0 to 1 into 5 equal parts and count 3."
+    },
+    {
+     "route": "all",
+     "title": "More or less than 1?",
+     "hint": "Tap",
+     "say": "Is 5 ÷ 6 more or less than 1 whole?",
+     "tool": {
+      "kind": "choose",
+      "opts": [
+       "More than 1",
+       "Less than 1",
+       "Exactly 1"
+      ],
+      "ans": [
+       1
+      ]
+     },
+     "answer": "Less than 1: 5 ÷ 6 = [5/6]."
+    }
+   ]
+  },
+  {
+   "title": "More than one whole: mixed numbers and fractions of a quantity",
+   "sc": [
+    "I can find half and a quarter of a group.",
+    "I can write sharing answers as mixed numbers.",
+    "I can find fractions of quantities and solve problems."
+   ],
+   "ido": [
+    {
+     "title": "More than one whole",
+     "hint": "Watch",
+     "say": "5 pizzas shared among 4 people.",
+     "tool": {
+      "kind": "steps",
+      "fig": {
+       "svg": "<svg viewBox=\"0 0 540 102\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto\"><path d=\"M53.0 51.0 L53.0 6.0 A45.0 45.0 0 0 1 98.0 51.0 Z\" style=\"fill:var(--pas-peach);stroke:var(--ink);stroke-width:2\"/><path d=\"M53.0 51.0 L98.0 51.0 A45.0 45.0 0 0 1 53.0 96.0 Z\" style=\"fill:var(--pas-peach);stroke:var(--ink);stroke-width:2\"/><path d=\"M53.0 51.0 L53.0 96.0 A45.0 45.0 0 0 1 8.0 51.0 Z\" style=\"fill:var(--pas-peach);stroke:var(--ink);stroke-width:2\"/><path d=\"M53.0 51.0 L8.0 51.0 A45.0 45.0 0 0 1 53.0 6.0 Z\" style=\"fill:var(--pas-peach);stroke:var(--ink);stroke-width:2\"/><path d=\"M159.0 51.0 L159.0 6.0 A45.0 45.0 0 0 1 204.0 51.0 Z\" style=\"fill:var(--pas-peach);stroke:var(--ink);stroke-width:2\"/><path d=\"M159.0 51.0 L204.0 51.0 A45.0 45.0 0 0 1 159.0 96.0 Z\" style=\"fill:var(--card);stroke:var(--ink);stroke-width:2\"/><path d=\"M159.0 51.0 L159.0 96.0 A45.0 45.0 0 0 1 114.0 51.0 Z\" style=\"fill:var(--card);stroke:var(--ink);stroke-width:2\"/><path d=\"M159.0 51.0 L114.0 51.0 A45.0 45.0 0 0 1 159.0 6.0 Z\" style=\"fill:var(--card);stroke:var(--ink);stroke-width:2\"/><path d=\"M265.0 51.0 L265.0 6.0 A45.0 45.0 0 0 1 310.0 51.0 Z\" style=\"fill:var(--card);stroke:var(--ink);stroke-width:2\"/><path d=\"M265.0 51.0 L310.0 51.0 A45.0 45.0 0 0 1 265.0 96.0 Z\" style=\"fill:var(--card);stroke:var(--ink);stroke-width:2\"/><path d=\"M265.0 51.0 L265.0 96.0 A45.0 45.0 0 0 1 220.0 51.0 Z\" style=\"fill:var(--card);stroke:var(--ink);stroke-width:2\"/><path d=\"M265.0 51.0 L220.0 51.0 A45.0 45.0 0 0 1 265.0 6.0 Z\" style=\"fill:var(--card);stroke:var(--ink);stroke-width:2\"/><path d=\"M371.0 51.0 L371.0 6.0 A45.0 45.0 0 0 1 416.0 51.0 Z\" style=\"fill:var(--card);stroke:var(--ink);stroke-width:2\"/><path d=\"M371.0 51.0 L416.0 51.0 A45.0 45.0 0 0 1 371.0 96.0 Z\" style=\"fill:var(--card);stroke:var(--ink);stroke-width:2\"/><path d=\"M371.0 51.0 L371.0 96.0 A45.0 45.0 0 0 1 326.0 51.0 Z\" style=\"fill:var(--card);stroke:var(--ink);stroke-width:2\"/><path d=\"M371.0 51.0 L326.0 51.0 A45.0 45.0 0 0 1 371.0 6.0 Z\" style=\"fill:var(--card);stroke:var(--ink);stroke-width:2\"/><path d=\"M477.0 51.0 L477.0 6.0 A45.0 45.0 0 0 1 522.0 51.0 Z\" style=\"fill:var(--card);stroke:var(--ink);stroke-width:2\"/><path d=\"M477.0 51.0 L522.0 51.0 A45.0 45.0 0 0 1 477.0 96.0 Z\" style=\"fill:var(--card);stroke:var(--ink);stroke-width:2\"/><path d=\"M477.0 51.0 L477.0 96.0 A45.0 45.0 0 0 1 432.0 51.0 Z\" style=\"fill:var(--card);stroke:var(--ink);stroke-width:2\"/><path d=\"M477.0 51.0 L432.0 51.0 A45.0 45.0 0 0 1 477.0 6.0 Z\" style=\"fill:var(--card);stroke:var(--ink);stroke-width:2\"/></svg>"
+      },
+      "items": [
+       "5 ÷ 4 = [5/4].",
+       "4 quarters make 1 whole, with 1 quarter left.",
+       "[5/4] = 1 [1/4] pizzas each.",
+       "When the top number is bigger, each share is **more than 1 whole**."
+      ]
+     },
+     "answer": "Display Resource 24 – Which is equivalent?"
+    },
+    {
+     "title": "Counting past 1",
+     "hint": "Watch",
+     "say": "Count in quarters from 0 to 2.",
+     "tool": {
+      "kind": "steps",
+      "fig": {
+       "svg": "<svg viewBox=\"0 0 600 80\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:inherit\"><line x1=\"20\" y1=\"42\" x2=\"580\" y2=\"42\" style=\"stroke:var(--ink);stroke-width:2.5\"/><line x1=\"30.0\" y1=\"31\" x2=\"30.0\" y2=\"53\" style=\"stroke:var(--ink);stroke-width:2.5\"/><text x=\"30.0\" y=\"72\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:800;fill:var(--ink)\">0</text><line x1=\"97.5\" y1=\"35\" x2=\"97.5\" y2=\"49\" style=\"stroke:var(--ink);stroke-width:1.6\"/><text x=\"97.5\" y=\"72\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:600;fill:var(--ink)\">¼</text><line x1=\"165.0\" y1=\"35\" x2=\"165.0\" y2=\"49\" style=\"stroke:var(--ink);stroke-width:1.6\"/><text x=\"165.0\" y=\"72\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:600;fill:var(--ink)\">2/4</text><line x1=\"232.5\" y1=\"35\" x2=\"232.5\" y2=\"49\" style=\"stroke:var(--ink);stroke-width:1.6\"/><text x=\"232.5\" y=\"72\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:600;fill:var(--ink)\">¾</text><line x1=\"300.0\" y1=\"31\" x2=\"300.0\" y2=\"53\" style=\"stroke:var(--ink);stroke-width:2.5\"/><text x=\"300.0\" y=\"72\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:800;fill:var(--ink)\">1</text><line x1=\"367.5\" y1=\"35\" x2=\"367.5\" y2=\"49\" style=\"stroke:var(--ink);stroke-width:1.6\"/><text x=\"367.5\" y=\"72\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:600;fill:var(--ink)\">1¼</text><line x1=\"435.0\" y1=\"35\" x2=\"435.0\" y2=\"49\" style=\"stroke:var(--ink);stroke-width:1.6\"/><text x=\"435.0\" y=\"72\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:600;fill:var(--ink)\">1 2/4</text><line x1=\"502.5\" y1=\"35\" x2=\"502.5\" y2=\"49\" style=\"stroke:var(--ink);stroke-width:1.6\"/><text x=\"502.5\" y=\"72\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:600;fill:var(--ink)\">1¾</text><line x1=\"570.0\" y1=\"31\" x2=\"570.0\" y2=\"53\" style=\"stroke:var(--ink);stroke-width:2.5\"/><text x=\"570.0\" y=\"72\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:800;fill:var(--ink)\">2</text></svg>"
+      },
+      "items": [
+       "[1/4], [2/4], [3/4], [4/4] = 1 whole.",
+       "Keep going: [5/4] = 1 [1/4].",
+       "[6/4] = 1 [2/4] = 1 [1/2].",
+       "[8/4] = 2 wholes."
+      ]
+     },
+     "answer": "Mixed numbers are wholes and parts together."
+    },
+    {
+     "title": "A fraction of a group",
+     "hint": "Watch",
+     "say": "What is [3/4] of 12?",
+     "tool": {
+      "kind": "steps",
+      "fig": {
+       "svg": "<svg viewBox=\"0 0 640 90\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:inherit\"><path d=\"M20 26 v-8 H620 v8\" style=\"fill:none;stroke:var(--ink);stroke-width:1.5\"/><text x=\"320.0\" y=\"14\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:800;fill:var(--ink)\">12</text><rect x=\"20.0\" y=\"34\" width=\"150.0\" height=\"40\" style=\"fill:var(--pas-peach);stroke:var(--ink);stroke-width:2\"/><text x=\"95.0\" y=\"60\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:700;fill:var(--ink)\">3</text><rect x=\"170.0\" y=\"34\" width=\"150.0\" height=\"40\" style=\"fill:var(--pas-peach);stroke:var(--ink);stroke-width:2\"/><text x=\"245.0\" y=\"60\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:700;fill:var(--ink)\">3</text><rect x=\"320.0\" y=\"34\" width=\"150.0\" height=\"40\" style=\"fill:var(--pas-peach);stroke:var(--ink);stroke-width:2\"/><text x=\"395.0\" y=\"60\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:700;fill:var(--ink)\">3</text><rect x=\"470.0\" y=\"34\" width=\"150.0\" height=\"40\" style=\"fill:var(--card);stroke:var(--ink);stroke-width:2\"/><text x=\"545.0\" y=\"60\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:700;fill:var(--ink)\">3</text></svg>"
+      },
+      "items": [
+       "Split 12 into **4** equal groups: 12 ÷ 4 = **3**.",
+       "Each quarter is 3.",
+       "Three-quarters is 3 groups: 3 × 3 = **9**.",
+       "[3/4] of 12 = 9."
+      ]
+     },
+     "answer": "Divide by the bottom number, multiply by the top number."
+    },
+    {
+     "title": "Dividing chocolate",
+     "hint": "Discuss",
+     "say": "A chocolate bar has 12 pieces. 4 pieces are eaten. What fraction is eaten?",
+     "tool": {
+      "kind": "steps",
+      "items": [
+       "4 pieces out of 12: [4/12].",
+       "4 ÷ 12 = [4/12].",
+       "[4/12] is the same as [1/3].",
+       "One-third of the bar is eaten."
+      ]
+     },
+     "answer": "Display Resource 26 – dividing chocolate."
+    }
+   ],
+   "wedo": [
+    {
+     "route": "dome",
+     "title": "A quarter of a group",
+     "hint": "Type",
+     "say": "What is ¼ of 12?",
+     "tool": [
+      {
+       "kind": "figure",
+       "svg": "<svg viewBox=\"0 0 640 90\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:inherit\"><path d=\"M20 26 v-8 H620 v8\" style=\"fill:none;stroke:var(--ink);stroke-width:1.5\"/><text x=\"320.0\" y=\"14\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:800;fill:var(--ink)\">12</text><rect x=\"20.0\" y=\"34\" width=\"150.0\" height=\"40\" style=\"fill:var(--pas-peach);stroke:var(--ink);stroke-width:2\"/><text x=\"95.0\" y=\"60\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:700;fill:var(--ink)\">?</text><rect x=\"170.0\" y=\"34\" width=\"150.0\" height=\"40\" style=\"fill:var(--card);stroke:var(--ink);stroke-width:2\"/><text x=\"245.0\" y=\"60\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:700;fill:var(--ink)\"></text><rect x=\"320.0\" y=\"34\" width=\"150.0\" height=\"40\" style=\"fill:var(--card);stroke:var(--ink);stroke-width:2\"/><text x=\"395.0\" y=\"60\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:700;fill:var(--ink)\"></text><rect x=\"470.0\" y=\"34\" width=\"150.0\" height=\"40\" style=\"fill:var(--card);stroke:var(--ink);stroke-width:2\"/><text x=\"545.0\" y=\"60\" text-anchor=\"middle\" style=\"font-size:15px;font-weight:700;fill:var(--ink)\"></text></svg>"
+      },
+      {
+       "kind": "inputs",
+       "fields": [
+        {
+         "label": "¼ of 12 =",
+         "ans": [
+          3
+         ]
+        }
+       ]
+      }
+     ],
+     "answer": "Share 12 into 4 equal groups: 3 in each. ¼ of 12 = 3."
+    },
+    {
+     "route": "surface",
      "title": "Mixed number",
      "hint": "Type",
      "say": "Write 9 ÷ 4 as a fraction and as a mixed number.",
@@ -685,22 +845,49 @@
      "answer": "9 ÷ 4 = [9/4] = 2 [1/4]."
     },
     {
-     "route": "all",
-     "title": "More or less than 1?",
-     "hint": "Tap",
-     "say": "Is 5 ÷ 6 more or less than 1 whole?",
+     "route": "orbit",
+     "title": "Three-quarters",
+     "hint": "Type",
+     "say": "What is ¾ of 28?",
      "tool": {
-      "kind": "choose",
-      "opts": [
-       "More than 1",
-       "Less than 1",
-       "Exactly 1"
-      ],
-      "ans": [
-       1
+      "kind": "inputs",
+      "fields": [
+       {
+        "label": "28 ÷ 4 =",
+        "ans": [
+         7
+        ]
+       },
+       {
+        "label": "¾ of 28 =",
+        "ans": [
+         21
+        ]
+       }
       ]
      },
-     "answer": "Less than 1: 5 ÷ 6 = [5/6]."
+     "answer": "28 ÷ 4 = 7, then 7 × 3 = 21."
+    },
+    {
+     "route": "all",
+     "title": "Halves",
+     "hint": "Type",
+     "say": "7 ÷ 2 = ? Write it as a mixed number.",
+     "tool": {
+      "kind": "inputs",
+      "fields": [
+       {
+        "label": "7 ÷ 2 =",
+        "ans": [
+         "3 1/2",
+         "3.5",
+         "3 and 1/2"
+        ],
+        "text": true
+       }
+      ]
+     },
+     "answer": "7 ÷ 2 = [7/2] = 3 [1/2]."
     }
    ]
   },
