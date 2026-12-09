@@ -693,6 +693,125 @@
     return { el: box };
   };
 
+  // Shared four-quadrant grid drawing for the whole-class games.
+  function quadGrid(g, lo, hi, X, Y) {
+    const fmtN = v => (v < 0 ? "−" + (-v) : String(v));
+    for (let v = lo; v <= hi; v++) {
+      g.append(s("line", { x1: X(v), y1: Y(lo), x2: X(v), y2: Y(hi), class: "pl-grid" }));
+      g.append(s("line", { x1: X(lo), y1: Y(v), x2: X(hi), y2: Y(v), class: "pl-grid" }));
+    }
+    g.append(s("line", { x1: X(lo) - 8, y1: Y(0), x2: X(hi) + 12, y2: Y(0), class: "pl-axis" }));
+    g.append(s("line", { x1: X(0), y1: Y(lo) + 8, x2: X(0), y2: Y(hi) - 12, class: "pl-axis" }));
+    g.append(s("text", { x: X(hi) + 16, y: Y(0) + 6, class: "pl-name", text: "x" }));
+    g.append(s("text", { x: X(0) - 5, y: Y(hi) - 16, class: "pl-name", text: "y" }));
+    for (let v = lo; v <= hi; v++) {
+      if (v !== 0) g.append(s("text", { x: X(v), y: Y(0) + 20, "text-anchor": "middle", class: "pl-num", text: fmtN(v) }));
+      if (v !== 0) g.append(s("text", { x: X(0) - 8, y: Y(v) + 5, "text-anchor": "end", class: "pl-num", text: fmtN(v) }));
+    }
+    g.append(s("text", { x: X(0) - 8, y: Y(0) + 20, "text-anchor": "end", class: "pl-num", text: "0" }));
+  }
+
+  // Crater Hunt: two teams call coordinates to find hidden supply drops.
+  TOOLS.hunt = function (t) {
+    const box = h("div", { class: "tool hunt" });
+    const lo = t.lo != null ? t.lo : -5, hi = t.hi != null ? t.hi : 5, n = t.drops || 6;
+    const W = 480, pad = 40, c = (W - 2 * pad) / (hi - lo);
+    const X = v => pad + (v - lo) * c, Y = v => pad + (hi - v) * c;
+    const svg = svgBox(W, W, "plane"), g = s("g", {}); svg.append(g);
+    const teams = t.teams || ["Team A", "Team B"];
+    const fmtN = v => (v < 0 ? "−" + (-v) : String(v));
+    let drops, shots, score, turn, msg;
+    function newRound() {
+      drops = new Set(); shots = new Map(); score = [0, 0]; turn = 0; msg = "Team A: call a coordinate.";
+      msg = teams[0] + ": call a coordinate.";
+      while (drops.size < n) {
+        const x = lo + Math.floor(Math.random() * (hi - lo + 1)), y = lo + Math.floor(Math.random() * (hi - lo + 1));
+        if (x === 0 || y === 0) continue; // keep drops inside the quadrants
+        drops.add(x + "," + y);
+      }
+      draw();
+    }
+    function fire(x, y) {
+      if (x < lo || x > hi || y < lo || y > hi) { msg = "That point is off the map."; draw(); return; }
+      const k = x + "," + y;
+      if (shots.has(k)) { msg = "(" + fmtN(x) + ", " + fmtN(y) + ") has already been searched. Call again."; draw(); return; }
+      const hit = drops.has(k);
+      shots.set(k, { hit, team: turn });
+      if (hit) score[turn]++;
+      msg = teams[turn] + " called (" + fmtN(x) + ", " + fmtN(y) + "): " + (hit ? "SUPPLY DROP FOUND! +1" : "nothing there.");
+      const found = [...shots.values()].filter(v => v.hit).length;
+      if (found === drops.size) msg += "  All drops found! " + (score[0] === score[1] ? "It's a draw." : teams[score[0] > score[1] ? 0 : 1] + " wins.");
+      else { turn = 1 - turn; msg += "  " + teams[turn] + "'s turn."; }
+      draw();
+    }
+    const out = h("p", { class: "readout big hunt-msg" });
+    const sb = h("div", { class: "hunt-score" });
+    function draw() {
+      g.innerHTML = "";
+      quadGrid(g, lo, hi, X, Y);
+      shots.forEach((v, k) => {
+        const [x, y] = k.split(",").map(Number);
+        if (v.hit) {
+          g.append(s("circle", { cx: X(x), cy: Y(y), r: 13, class: "hunt-hit" }));
+          g.append(s("text", { x: X(x), y: Y(y) + 5, "text-anchor": "middle", class: "hunt-hit-t", text: v.team === 0 ? "A" : "B" }));
+        } else {
+          g.append(s("path", { d: "M" + (X(x) - 7) + " " + (Y(y) - 7) + " l14 14 m0 -14 l-14 14", class: "hunt-miss" }));
+        }
+      });
+      out.textContent = msg;
+      sb.innerHTML = "";
+      teams.forEach((tm, i) => sb.append(h("div", { class: "hunt-team" + (i === turn ? " on" : "") }, [h("span", {}, tm), h("b", {}, String(score[i]))])));
+      sb.append(h("div", { class: "hunt-left" }, "Drops left: " + (drops.size - [...shots.values()].filter(v => v.hit).length)));
+    }
+    svg.addEventListener("click", e => {
+      const p = svgPoint(svg, e);
+      fire(Math.round((p.x - pad) / c) + lo, hi - Math.round((p.y - pad) / c));
+    });
+    const xi = h("input", { class: "inp", type: "text", placeholder: "x", style: "width:4.5em" });
+    const yi = h("input", { class: "inp", type: "text", placeholder: "y", style: "width:4.5em" });
+    const num = v => parseInt(String(v).replace("−", "-").trim(), 10);
+    const go = () => { const x = num(xi.value), y = num(yi.value); if (isNaN(x) || isNaN(y)) return; fire(x, y); xi.value = ""; yi.value = ""; xi.focus(); };
+    [xi, yi].forEach(el => el.addEventListener("keydown", e => { if (e.key === "Enter") go(); }));
+    const ctrl = h("div", { class: "ctrl" }, [h("span", { class: "sub" }, "Type the call:"), h("span", {}, "("), xi, h("span", {}, ","), yi, h("span", {}, ")"),
+      h("button", { class: "btn primary", onclick: go }, "Search"), h("button", { class: "btn", onclick: () => { turn = 1 - turn; msg = teams[turn] + "'s turn."; draw(); } }, "Skip turn"),
+      h("button", { class: "btn", onclick: () => { shots.forEach(() => {}); drops.forEach(k => { if (!shots.has(k)) shots.set(k, { hit: true, team: 2 }); }); msg = "Drops revealed."; draw(); } }, "Reveal"),
+      h("button", { class: "btn", onclick: newRound }, "New round")]);
+    newRound();
+    box.append(sb, h("div", { class: "stage" }, svg), ctrl, out);
+    return { el: box };
+  };
+
+  // Mystery Shape: reveal coordinates one at a time, students plot on whiteboards, then reveal the picture.
+  TOOLS.mystery = function (t) {
+    const box = h("div", { class: "tool" });
+    const lo = t.lo != null ? t.lo : -6, hi = t.hi != null ? t.hi : 6, pts = t.points;
+    const W = 460, pad = 40, c = (W - 2 * pad) / (hi - lo);
+    const X = v => pad + (v - lo) * c, Y = v => pad + (hi - v) * c;
+    const svg = svgBox(W, W, "plane"), g = s("g", {}); svg.append(g);
+    const fmtN = v => (v < 0 ? "−" + (-v) : String(v));
+    const call = h("div", { class: "myst-call" });
+    let k = 0, shown = false;
+    function draw() {
+      g.innerHTML = "";
+      quadGrid(g, lo, hi, X, Y);
+      if (shown) {
+        g.append(s("polygon", { points: pts.map(p => X(p[0]) + "," + Y(p[1])).join(" "), class: "myst-shape" }));
+        pts.forEach((p, i) => { g.append(s("circle", { cx: X(p[0]), cy: Y(p[1]), r: 6, class: "pl-pt" })); g.append(s("text", { x: X(p[0]) + 8, y: Y(p[1]) - 8, class: "pl-lab", text: String.fromCharCode(65 + i) })); });
+      }
+      call.innerHTML = "";
+      pts.slice(0, k).forEach((p, i) => call.append(h("span", { class: "myst-pt" + (i === k - 1 ? " new" : "") }, String.fromCharCode(65 + i) + " (" + fmtN(p[0]) + ", " + fmtN(p[1]) + ")")));
+      if (!k) call.append(h("span", { class: "sub" }, "Press Next point. Plot each point on your whiteboard and join them in order."));
+    }
+    const ctrl = h("div", { class: "ctrl" }, [
+      h("button", { class: "btn primary", onclick: () => { if (k < pts.length) k++; draw(); } }, "Next point"),
+      h("button", { class: "btn", onclick: () => { shown = true; draw(); } }, "Reveal the shape"),
+      h("button", { class: "btn", onclick: () => { k = 0; shown = false; draw(); } }, "Start again")]);
+    draw();
+    box.append(call, ctrl, h("div", { class: "stage" }, svg));
+    if (t.name) box.append(h("p", { class: "sub" }, ""));
+    return { el: box };
+  };
+
   // A still picture.
   TOOLS.figure = function (t) { return { el: h("div", { class: "tool" }, h("div", { class: "stage" }, figure(t))) }; };
 

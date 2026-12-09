@@ -1065,6 +1065,65 @@
       ]
      },
      "answer": "Coordinates name the point where two lines cross. A grid reference names a whole space."
+    },
+    {
+     "route": "all",
+     "title": "Mystery shape (whole class)",
+     "hint": "Plot",
+     "say": "Plot each point on your whiteboard as it appears. Join the points in order, then join the last point back to A. What is the shape?",
+     "tool": {
+      "kind": "mystery",
+      "lo": -6,
+      "hi": 6,
+      "points": [
+       [
+        0,
+        6
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        -3
+       ],
+       [
+        4,
+        -5
+       ],
+       [
+        -4,
+        -5
+       ],
+       [
+        -2,
+        -3
+       ],
+       [
+        -2,
+        3
+       ]
+      ]
+     },
+     "answer": "A rocket: A (0, 6), B (2, 3), C (2, −3), D (4, −5), E (−4, −5), F (−2, −3), G (−2, 3)."
+    },
+    {
+     "route": "all",
+     "title": "Crater Hunt (whole class)",
+     "hint": "Game",
+     "say": "Six supply drops are hidden where grid lines cross. Teams take turns to call a coordinate. Say the x-coordinate first, then the y-coordinate. A wrong order means the call goes to the wrong place!",
+     "tool": {
+      "kind": "hunt",
+      "lo": -5,
+      "hi": 5,
+      "drops": 6,
+      "teams": [
+       "Team A",
+       "Team B"
+      ]
+     },
+     "answer": "Rules: the caller must name the quadrant too. A team that calls a point already searched loses its turn. Press New round to hide new drops."
     }
    ]
   }

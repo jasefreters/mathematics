@@ -472,3 +472,18 @@ footer .wrap { padding-block: 0 28px; color: var(--muted); font-size: .8rem; dis
 .g100-edge { fill: none; stroke: var(--ink); stroke-width: 2.5; }
 .g100-stage svg { max-width: 320px; margin: 0 auto; display: block; }
 .tool.bad .stage { border-color: var(--bad); }
+
+/* Unit 20 Lesson 6: whole-class games */
+.hunt-score { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.hunt-team { display: flex; gap: 10px; align-items: center; padding: 6px 14px; border-radius: 12px; background: var(--sunk); font-weight: 700; }
+.hunt-team b { font-size: 1.6rem; }
+.hunt-team.on { background: var(--pas-peach); outline: 3px solid var(--accent); }
+.hunt-left { margin-left: auto; font-weight: 700; color: var(--muted); }
+.hunt-hit { fill: var(--pas-butter); stroke: var(--accent); stroke-width: 3; }
+.hunt-hit-t { font-weight: 800; font-size: 14px; fill: var(--ink); }
+.hunt-miss { stroke: var(--muted); stroke-width: 3; stroke-linecap: round; }
+.hunt .stage svg { cursor: crosshair; }
+.myst-call { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; min-height: 2.2em; }
+.myst-pt { font-weight: 800; font-size: 1.25rem; padding: 4px 12px; border-radius: 10px; background: var(--sunk); }
+.myst-pt.new { background: var(--pas-mint); }
+.myst-shape { fill: var(--pas-sky); fill-opacity: .55; stroke: var(--accent); stroke-width: 3; }
