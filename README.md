@@ -9,6 +9,7 @@ Interactive **I do** (explicit teaching) and **We do** (guided practice) boards 
 | Unit | Lessons |
 | --- | --- |
 | Stage 3 Year A Unit 19 – Shapes, angles and time | 1–6 (I do and We do) |
+| Stage 3 Year A Unit 20 – Numbers and position | 1–6 (I do and We do) |
 
 ## How it works in class
 
@@ -30,6 +31,10 @@ Links can point straight at a step, for example `#u19-l3-ido-s4` (Unit 19, Lesso
 
 Copy `units/s3a-unit19.js`, change the `id`, `label`, `eyebrow`, `li` and `lessons`, and add a `<script>` line for it in `index.html` before `app.js`. See [`CLAUDE.md`](CLAUDE.md) for the tools each step can use.
 
+## Tests
+
+`node --test tests/*.test.js` (Node 22 and Playwright with Chromium) opens every step and checks its answer.
+
 ## Credits
 
-Content adapted from the NSW Department of Education *Mathematics Stage 3 Year A Unit 19* resources. © State of New South Wales (Department of Education), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Content adapted from the NSW Department of Education *Mathematics Stage 3 Year A Unit 19* and *Unit 20* resources. © State of New South Wales (Department of Education), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

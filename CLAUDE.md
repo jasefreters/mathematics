@@ -31,3 +31,9 @@ Shapes are drawn in a 0–100 box (y down) with `ticks` (equal sides), `arrows` 
 ## Before publishing
 
 Work out and verify every answer. Open every step in a browser, press Show answer, then Check, and confirm each We do passes. Bump the `?v=` stamp on every script and stylesheet tag in `index.html`.
+
+## Tests
+
+`node --test tests/*.test.js` (about 10 seconds) opens every step of every lesson, presses Show answer, then Check. Run it after adding or editing a unit.
+
+To build a new unit, follow `.claude/skills/lesson-builder/SKILL.md`. The `k12-*` skills assume US standards: use the NSW syllabus and the department's units instead.
